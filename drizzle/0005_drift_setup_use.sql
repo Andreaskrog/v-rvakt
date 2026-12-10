@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS drift_setup_use (digest TEXT PRIMARY KEY, used_at INTEGER NOT NULL);

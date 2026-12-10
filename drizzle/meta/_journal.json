@@ -1,0 +1,188 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794066950437,
+      "tag": "0000_aspiring_stepford_cuckoos",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1794088573271,
+      "tag": "0001_early_red_wolf",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794124393324,
+      "tag": "0002_sudden_jackal",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796765200000,
+      "tag": "0003_drift_login",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796766200000,
+      "tag": "0004_drift_applications",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796766900000,
+      "tag": "0005_drift_setup_use",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796767500000,
+      "tag": "0006_customer_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796772000000,
+      "tag": "0007_drift_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796773000000,
+      "tag": "0008_drift_sms_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796775200000,
+      "tag": "0009_resume_drift_manual",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796776600000,
+      "tag": "0010_booking_price_offers",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796777600000,
+      "tag": "0011_estimate_prices",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796779500000,
+      "tag": "0012_drift_field_app",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796780400000,
+      "tag": "0013_public_activity_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796781450000,
+      "tag": "0014_drift_push",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1796781700000,
+      "tag": "0015_drift_snow_positions",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1796782500000,
+      "tag": "0016_drift_receipt_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1796803500000,
+      "tag": "0017_drift_snow_public",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1796803501000,
+      "tag": "0018_share_requested_recent_snow",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1796803502000,
+      "tag": "0019_fixed_winter_prices",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1796803503000,
+      "tag": "0020_public_snow_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1796803504000,
+      "tag": "0021_snow_report_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1796803505000,
+      "tag": "0022_partner_vipps_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1796803506000,
+      "tag": "0023_driver_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1796803507000,
+      "tag": "0024_driver_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1796803508000,
+      "tag": "0025_driver_eta",
+      "breakpoints": true
+    }
+  ]
+}

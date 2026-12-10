@@ -1,0 +1,20 @@
+{
+  "id": "/drift",
+  "name": "Værvakt Drift",
+  "short_name": "Drift",
+  "description": "Snølogg, bestillinger og oppdrag for Værvakt Drift.",
+  "lang": "nb-NO",
+  "start_url": "/drift?visning=felt",
+  "scope": "/drift",
+  "display": "standalone",
+  "background_color": "#f3f5f2",
+  "theme_color": "#164b3b",
+  "icons": [
+    {"src":"/drift-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/drift-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Målt snødybde","url":"/drift?visning=felt"},
+    {"name":"Bestillinger","url":"/drift?visning=bestillinger"}
+  ]
+}

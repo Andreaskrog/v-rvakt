@@ -1,0 +1,46 @@
+import {createRequire} from "node:module";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+const req=createRequire(import.meta.url),esbuild=req(req.resolve("esbuild",{paths:[req.resolve("wrangler/package.json")]}));
+const dir=mkdtempSync(tmpdir()+"/vaervakt-driver-demo-"),file=dir+"/run.mjs";
+const test=`
+import assert from 'node:assert/strict';
+import {createDriverDemo} from './lib/driver-demo';
+globalThis.fetch=()=>{throw Error('Demo tried to send a network request');};
+const demo=createDriverDemo();
+const call=(path,body)=>demo.fetcher('/api/'+path,body?{method:'POST',body:JSON.stringify(body)}:{});
+const get=async(path,body)=>{const r=await call(path,body);assert.equal(r.ok,true);return r.json();};
+const work=()=>get('driver-work');
+assert.equal((await work()).offers.length,0);
+let updates=0;
+const unsubscribe=demo.subscribe(()=>updates++);
+demo.startOffer();
+assert.equal(updates,1);
+const offer=(await work()).offers[0];assert.equal(offer.place,'Postnummer 3611');
+assert.equal((await work()).jobs.length,0);
+await get('driver-work',{action:'respond',offerId:offer.id,response:'accept'});
+const job=(await work()).jobs[0];assert.match(job.address,/Demopunkt/);
+assert.equal((await call('driver-eta',{jobId:job.id,minutes:20,sendSms:true})).status,409);
+assert.equal((await get('driver-eta',{jobId:job.id,minutes:20,sendSms:false})).smsAvailable,false);
+assert.equal((await call('driver-session',{action:'login'})).status,404);
+assert.equal((await call('unknown')).status,404);
+const msg=await get('driver-messages',{id:'example',jobId:job.id,body:'Et testavvik.',photo:'test'});
+assert.equal(msg.message.hasPhoto,true);assert.doesNotMatch(JSON.stringify(msg),/"photo":/);
+assert.equal((await call('driver-work',{action:'complete',jobId:job.id})).status,409);
+await get('driver-work',{action:'en_route',jobId:job.id});
+assert.equal((await work()).jobs[0].status,'en_route');
+await get('driver-work',{action:'arrive',jobId:job.id});
+assert.ok((await work()).jobs[0].arrivedAt);
+await get('driver-work',{action:'complete',jobId:job.id});
+assert.equal((await work()).jobs[0].status,'completed');
+unsubscribe();
+demo.startOffer();
+assert.equal(updates,1);assert.equal((await work()).jobs.length,0);
+assert.deepEqual((await createDriverDemo().fetcher('/api/driver-messages').then(r=>r.json())).messages,[]);
+console.log('Driver demo: offer, arrival, completion, isolation and no SMS passed');
+`;
+try{
+ await esbuild.build({stdin:{contents:test,loader:"ts",resolveDir:process.cwd()},bundle:true,platform:"node",format:"esm",outfile:file});
+ process.exitCode=spawnSync(process.execPath,[file],{stdio:"inherit"}).status;
+}finally{rmSync(dir,{recursive:true,force:true});}

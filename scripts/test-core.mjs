@@ -1,0 +1,10 @@
+import {createRequire} from "node:module";
+import {execFileSync} from "node:child_process";
+import {mkdirSync} from "node:fs";
+import {resolve} from "node:path";
+const require=createRequire(import.meta.url);
+const esbuild=require(require.resolve("esbuild",{paths:[require.resolve("wrangler/package.json")]}));
+mkdirSync(".sites-runtime/tests",{recursive:true});
+const outfile=resolve(".sites-runtime/tests/core.test.mjs");
+await esbuild.build({entryPoints:["tests/core.test.ts"],bundle:true,platform:"node",format:"esm",outfile});
+execFileSync(process.execPath,["--test",outfile],{stdio:"inherit"});
